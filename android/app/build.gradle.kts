@@ -7,16 +7,12 @@ plugins {
 }
 
 android {
-    namespace = "com.example.tdx_stock_picker" // 如你项目实际包名不同，只改这一行
+    namespace = "com.example.tdx_stock_picker" // 如果原文件包名不同，只改这一行
     compileSdk = 35
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
     }
 
     defaultConfig {
@@ -34,9 +30,10 @@ android {
     }
 }
 
+// 关键：AGP 9 下必须在顶层 kotlin {} 块里配置，不能用 android.kotlinOptions
 kotlin {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
+        jvmTarget = JvmTarget.JVM_17
     }
 }
 
