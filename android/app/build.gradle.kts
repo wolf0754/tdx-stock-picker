@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.tdx_stock_picker"
+    namespace = "com.example.stock_picker_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -17,30 +17,25 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.tdx_stock_picker"
+        applicationId = "com.example.stock_picker_app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
 
-        ndk {
-            abiFilters.add("arm64-v8a")
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            isShrinkResources = false
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 
-buildTypes {
-    release {
-        isMinifyEnabled = false
-        isShrinkResources = false
-        signingConfig = signingConfigs.getByName("debug")
-        proguardFiles(
-            getDefaultProguardFile("proguard-android-optimize.txt"),
-            "proguard-rules.pro"
-        )
-    }
-}
-android {
-    // ...
     packaging {
         jniLibs {
             useLegacyPackaging = true
