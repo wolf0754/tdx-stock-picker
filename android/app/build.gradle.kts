@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.stock_picker_app"
+    namespace = "com.example.tdx_stock_picker"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -17,11 +17,15 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.stock_picker_app"
+        applicationId = "com.example.tdx_stock_picker"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        ndk {
+            abiFilters.add("arm64-v8a")
+        }
     }
 
     buildTypes {
