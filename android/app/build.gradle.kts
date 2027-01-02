@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.tdx_stock_picker"
+    namespace = "com.example.stock_picker_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -17,7 +17,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.tdx_stock_picker"
+        applicationId = "com.example.stock_picker_app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -26,6 +26,8 @@ android {
 
     buildTypes {
         release {
+            isMinifyEnabled = false
+            isShrinkResources = false
             signingConfig = signingConfigs.getByName("debug")
         }
     }
